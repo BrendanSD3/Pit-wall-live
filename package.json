@@ -1,0 +1,35 @@
+{
+  "name": "pit-wall-live",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --proxy-config proxy.conf.json",
+    "build": "ng build",
+    "test": "ng test",
+    "lint": "ng lint",
+    "docker:build": "docker build -t pitwall-live .",
+    "docker:up": "docker-compose up --build"
+  },
+  "dependencies": {
+    "@angular/animations": "^16.2.0",
+    "@angular/common": "^16.2.0",
+    "@angular/compiler": "^16.2.0",
+    "@angular/core": "^16.2.0",
+    "@angular/forms": "^16.2.0",
+    "@angular/platform-browser": "^16.2.0",
+    "@angular/platform-browser-dynamic": "^16.2.0",
+    "@angular/router": "^16.2.0",
+    "@angular/material": "^16.2.0",
+    "@ag-grid-community/core": "^30.0.0",
+    "@ag-grid-community/angular": "^30.0.0",
+    "chart.js": "^4.4.0",
+    "ng2-charts": "^5.0.1",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "@angular/cli": "^16.2.0",
+    "@angular/compiler-cli": "^16.2.0",
+    "typescript": "~5.2.2"
+  }
+}

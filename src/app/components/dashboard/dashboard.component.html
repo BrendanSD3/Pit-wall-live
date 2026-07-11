@@ -1,0 +1,49 @@
+<mat-toolbar color="primary">
+  <span>Pit Wall Live</span>
+  <span class="spacer"></span>
+  <ng-container *ngIf="quota$ | async as q">
+    <mat-chip color="accent" selected>
+      {{q.used}} / {{q.max}} requests
+    </mat-chip>
+    <mat-chip *ngIf="q.suspended" color="warn">
+      Suspended — resume in {{ (countdown$ | async) || 0 }}s
+    </mat-chip>
+  </ng-container>
+</mat-toolbar>
+
+<div class="container">
+  <mat-card>
+    <mat-card-title>Leaderboard</mat-card-title>
+    <ag-grid-angular
+      class="ag-theme-alpine"
+      style="width: 100%; height: 300px;"
+      [rowData]="(leaderboard$ | async)?.runners || (leaderboard$ | async)?.data || []"
+      [columnDefs]="columnDefs">
+    </ag-grid-angular>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-title>Tyre Strategies</mat-card-title>
+    <div *ngIf="(strategies$ | async) as s">
+      <canvas baseChart
+              [data]="{ labels: (s.map?.map(item => item.driver || item.name) || []), datasets: [{ data: s.map?.map(item => item.count || 1) || [] }] }"
+              chartType="doughnut">
+      </canvas>
+    </div>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-title>Pit Stops</mat-card-title>
+    <ag-grid-angular
+      class="ag-theme-alpine"
+      style="width: 100%; height: 300px;"
+      [rowData]="(pitstops$ | async)?.pitstops || (pitstops$ | async) || []"
+      [columnDefs]="[
+        { field: 'driver', headerName: 'Driver' },
+        { field: 'lap', headerName: 'Lap' },
+        { field: 'time', headerName: 'Duration' },
+        { field: 'tyre', headerName: 'Tyre' }
+      ]">
+    </ag-grid-angular>
+  </mat-card>
+</div>
