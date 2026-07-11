@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://openf1.org",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {"^/api": ""}
+  }
+}
