@@ -12,38 +12,52 @@
 </mat-toolbar>
 
 <div class="container">
-  <mat-card>
-    <mat-card-title>Leaderboard</mat-card-title>
-    <ag-grid-angular
-      class="ag-theme-alpine"
-      style="width: 100%; height: 300px;"
-      [rowData]="(leaderboard$ | async)?.runners || (leaderboard$ | async)?.data || []"
-      [columnDefs]="columnDefs">
-    </ag-grid-angular>
-  </mat-card>
+  <div class="row">
+    <mat-card class="card">
+      <mat-card-title>Leaderboard</mat-card-title>
+      <div *ngIf="leaderboard$ | async as lb; else loading">
+        <ag-grid-angular
+          class="ag-theme-alpine"
+          style="width: 100%; height: 360px;"
+          [rowData]="lb || []"
+          [columnDefs]="leaderboardColDefs"
+          [defaultColDef]="{ resizable: true, sortable: true }">
+        </ag-grid-angular>
+      </div>
+    </mat-card>
 
-  <mat-card>
-    <mat-card-title>Tyre Strategies</mat-card-title>
-    <div *ngIf="(strategies$ | async) as s">
-      <canvas baseChart
-              [data]="{ labels: (s.map?.map(item => item.driver || item.name) || []), datasets: [{ data: s.map?.map(item => item.count || 1) || [] }] }"
-              chartType="doughnut">
-      </canvas>
+    <mat-card class="card">
+      <mat-card-title>Tyre Strategies</mat-card-title>
+      <div *ngIf="tyreChart$ | async as chart; else loading">
+        <canvas baseChart
+                [data]="{ labels: chart.labels, datasets: chart.datasets }"
+                [options]="{ responsive: true, maintainAspectRatio: false }"
+                chartType="doughnut"
+                style="display:block; width:100%; height:300px;">
+        </canvas>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="row">
+    <mat-card class="card full">
+      <mat-card-title>Pit Stops</mat-card-title>
+      <div *ngIf="pitstops$ | async as ps; else loading">
+        <ag-grid-angular
+          class="ag-theme-alpine"
+          style="width: 100%; height: 360px;"
+          [rowData]="ps || []"
+          [columnDefs]="pitstopColDefs"
+          [defaultColDef]="{ resizable: true, sortable: true }">
+        </ag-grid-angular>
+      </div>
+    </mat-card>
+  </div>
+
+  <ng-template #loading>
+    <div class="loading">
+      <mat-spinner diameter="40"></mat-spinner>
+      <div>Loading live data...</div>
     </div>
-  </mat-card>
-
-  <mat-card>
-    <mat-card-title>Pit Stops</mat-card-title>
-    <ag-grid-angular
-      class="ag-theme-alpine"
-      style="width: 100%; height: 300px;"
-      [rowData]="(pitstops$ | async)?.pitstops || (pitstops$ | async) || []"
-      [columnDefs]="[
-        { field: 'driver', headerName: 'Driver' },
-        { field: 'lap', headerName: 'Lap' },
-        { field: 'time', headerName: 'Duration' },
-        { field: 'tyre', headerName: 'Tyre' }
-      ]">
-    </ag-grid-angular>
-  </mat-card>
+  </ng-template>
 </div>

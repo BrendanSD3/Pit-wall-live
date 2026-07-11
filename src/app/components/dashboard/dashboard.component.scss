@@ -1,3 +1,6 @@
-/* Simple styling for dashboard */
-.container { padding: 16px; display: grid; grid-template-columns: 1fr; gap: 12px; }
-.ag-theme-alpine { box-shadow: none; }
+.container { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; gap: 16px; }
+.card { flex: 1; }
+.card.full { width: 100%; }
+.loading { display:flex; align-items:center; gap:12px; padding:24px; }
+.spacer { flex: 1 1 auto; }
